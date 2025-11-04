@@ -1,10 +1,4 @@
-NAME	ID	TYPE	BALANCE
-vinay d	1	SAVING	1100 
+
  
  
- 
-aniket d 	2	SAVING	2000 
- 
- 
- 
-omm g	4	SAVING	6000 
+  

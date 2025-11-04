@@ -14,23 +14,24 @@ protected:
 
 public:
     virtual void Debit(float amount) = 0;
-    virtual void credit(float amount) = 0;    // ABSTACT FUNCTION
+    virtual void credit(float amount) = 0; // ABSTACT FUNCTION
     virtual void setData()
     {
         cout << "Enter your name :\n";
         cin.ignore(1000, '\n');
         getline(cin, CustomerName);
-        cout << "Generate your ID :\n";               //GET DATA FROM USER
+        cout << "Generate your ID :\n"; // GET DATA FROM USER
         cin >> CustomerID;
         cout << "enter your balance :\n";
         cin >> Balance;
         cout << "Account created successfully!\n";
     }
-    void setOldDataFromFile(string name,int id,string type,float balance){
-     CustomerName=name;
-     CustomerID=id;
-     Balance=balance;                                      //GET OLD DATA FROM TXT FILE FOR RELOAD OLD DATA IN CODE
-     Type=type;
+    void setOldDataFromFile(string name, int id, string type, float balance)
+    {
+        CustomerName = name;
+        CustomerID = id;
+        Balance = balance; // GET OLD DATA FROM TXT FILE FOR RELOAD OLD DATA IN CODE
+        Type = type;
     }
     string getCustomerName()
     {
@@ -44,8 +45,8 @@ public:
     {
         return Balance;
     }
-    virtual string getAccountType()=0;
-    virtual ~BankAccount() {};               //DISTRUCTOR FOR ERASE DINAMICALLY DATA FROM SYSTEM
+    virtual string getAccountType() = 0;
+    virtual ~BankAccount() {}; // DISTRUCTOR FOR ERASE DINAMICALLY DATA FROM SYSTEM
 };
 // DERIVED CLASS
 
@@ -53,8 +54,9 @@ class SavingAccount : public BankAccount
 {
 private:
 public:
-    string Type= "SAVING";
-    string getAccountType()override{
+    string Type = "SAVING";
+    string getAccountType() override
+    {
         return Type;
     };
     void credit(float Amount) override
@@ -74,7 +76,8 @@ public:
             cout << " Amount Withdrawal successfully.\n";
         }
     }
-     void setData()override{
+    void setData() override
+    {
         cout << "\n===== Create Saving Account =====\n";
         cout << "Enter your name :\n";
         cin.ignore(1000, '\n');
@@ -85,7 +88,6 @@ public:
         cin >> Balance;
         cout << "Account created successfully!\n";
     }
-    
 };
 // DERIVED CLASS
 
@@ -95,8 +97,9 @@ class CurrentAccount : public BankAccount
     float CurrentAmount;
 
 public:
-string Type= "CURRENT";
-    string getAccountType()override{
+    string Type = "CURRENT";
+    string getAccountType() override
+    {
         return Type;
     };
     void credit(float CurrentAmount) override
@@ -116,7 +119,8 @@ string Type= "CURRENT";
             cout << " Amount Withdrawal successfully.\n";
         }
     }
-     void setData()override{
+    void setData() override
+    {
         cout << "\n===== Create current Account =====\n";
         cout << "Enter your name :\n";
         cin.ignore(1000, '\n');
@@ -127,7 +131,6 @@ string Type= "CURRENT";
         cin >> Balance;
         cout << "Account created successfully!\n";
     }
-    
 };
 int main()
 {
@@ -136,32 +139,36 @@ int main()
     int id;
     int choice;
     string Header;
-    vector<BankAccount *> Account;          // DECLEAR VECTOR POINTER FOE BASE CLASS
-    ifstream OldFile("BANK_DETAILS.txt");    //GET HEADER FROM OLD FILE AND SET TXT POINTER IN NEXT LINE
-    getline(OldFile,Header);
-    if(!OldFile){
-        cout<<"File NOT Found\n";
+    vector<BankAccount *> Account;        // DECLEAR VECTOR POINTER FOE BASE CLASS
+    ifstream OldFile("BANK_DETAILS.txt"); // GET HEADER FROM OLD FILE AND SET TXT POINTER IN NEXT LINE
+    getline(OldFile, Header);
+    if (!OldFile)
+    {
+        cout << "File NOT Found\n";
     }
-    else{
-        string name,type;
-        int id ;
+    else
+    {
+        string name, type;
+        int id;
         float balance;
-        while(getline(OldFile, name, '\t') && OldFile>>id>>type>>balance){   //GET ACCOUNT DETAIL FROM OLD FILE SAVE IN VECTOR 
-            if(type=="SAVING"){
-                BankAccount* acc=new SavingAccount;
-                acc->setOldDataFromFile(name,id,type,balance);    //CHECK ACCOUNT IS SAVING OR CURRENT AND STORE IN VECTOR
+        cin.ignore(1000, '\n');
+        while (getline(OldFile, name, '\t') && OldFile >> id >> type >> balance)// GET ACCOUNT DETAIL FROM OLD FILE SAVE IN VECTOR
+        { 
+            if (type == "SAVING")
+            {
+                BankAccount *acc = new SavingAccount;
+                acc->setOldDataFromFile(name, id, type, balance); // CHECK ACCOUNT IS SAVING OR CURRENT AND STORE IN VECTOR
                 Account.push_back(acc);
             }
-            else{
-                BankAccount* acc=new CurrentAccount;
-                acc->setOldDataFromFile(name,id,type,balance);
+            else
+            {
+                BankAccount *acc = new CurrentAccount;
+                acc->setOldDataFromFile(name, id, type, balance);
                 Account.push_back(acc);
             }
         }
-
- 
     };
-   
+
     while (true)
     {
         cout << "======= Bank Account Menu =========\n";
@@ -174,7 +181,8 @@ int main()
         cout << "Enter your choice (1 to 6 ).\n";
         cin >> choice;
         if (cin.fail())
-        {   cin.clear();        //INPUT EROR HANDLING
+        {
+            cin.clear(); // INPUT EROR HANDLING
             cin.ignore();
             cout << "Enter valid input :\n";
         }
@@ -183,26 +191,27 @@ int main()
             switch (choice)
             {
             case 1:
-                {BankAccount *s = new SavingAccount();
+            {
+                BankAccount *s = new SavingAccount();
                 s->setData();
                 Account.push_back(s);
- 
             }
 
-                break;
+            break;
             case 2:
-                {BankAccount *c = new CurrentAccount();
+            {
+                BankAccount *c = new CurrentAccount();
                 c->setData();
-                Account.push_back(c); 
-}
-                break;
+                Account.push_back(c);
+            }
+            break;
             case 3:
 
             {
                 bool found = false;
                 cout << "enter your ID.\n";
                 cin >> id;
-                for (auto acc:Account)
+                for (auto acc : Account)
                 {
                     if (acc->getCustomerID() == id)
                     {
@@ -226,7 +235,7 @@ int main()
                 cout << "enter your ID.\n";
                 cin >> id;
 
-                for (auto acc:Account)
+                for (auto acc : Account)
                 {
                     if (acc->getCustomerID() == id)
                     {
@@ -236,7 +245,7 @@ int main()
                         found = true;
                     }
                 }
-           
+
                 if (!found)
                 {
                     cout << "ID NOT MATCH> \n";
@@ -245,7 +254,7 @@ int main()
             break;
             case 5:
                 if (Account.empty())
-                { 
+                {
                     cout << " There was no any account add.\n";
                 }
                 else
@@ -255,7 +264,7 @@ int main()
                         cout << "enter your ID.\n";
                         cin >> id;
 
-                        for (auto acc:Account)
+                        for (auto acc : Account)
                         {
                             if (acc->getCustomerID() == id)
                             {
@@ -265,7 +274,7 @@ int main()
                                 found = true;
                             }
                         }
-                        
+
                         if (!found)
                         {
                             cout << "ID NOT MATCH> \n";
@@ -276,19 +285,20 @@ int main()
                 break;
 
             case 6:
-             
-            {  
-                fstream file("BANK_DETAILS.txt", ios::out);  //ERASE OLD TXT FILE  DATA AND ADDING UPDATED DATA
-                file<<"NAME\tID\tTYPE\tBALANCE\n";
-            BankAccount* acc;
-            for(auto acc: Account){
-                file <<acc->getCustomerName() << "\t";
-                file <<acc->getCustomerID() << "\t";   // ADD UPDATED DATA IN TXT FILE
-                file <<acc->getAccountType() << "\t";
-                file <<acc->getBalance() << " \n";
-            }
-            file.close();
-              for (auto acc:Account)
+
+            {
+                fstream file("BANK_DETAILS.txt", ios::out); // ERASE OLD TXT FILE  DATA AND ADDING UPDATED DATA
+                file << "NAME\tID\tTYPE\tBALANCE\n";
+                BankAccount *acc;
+                for (auto acc : Account)
+                {
+                    file << acc->getCustomerName() << "\t";
+                    file << acc->getCustomerID() << "\t"; // ADD UPDATED DATA IN TXT FILE
+                    file << acc->getAccountType() << "\t";
+                    file << acc->getBalance() << " \n";
+                }
+                file.close();
+                for (auto acc : Account)
                 {
                     delete acc;
                 }
